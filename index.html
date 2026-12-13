@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Absensi Desa Adat Mojan</title>
+  <style>
+    :root {
+      --primary: #0B3B2E;
+      --primary-light: #135442;
+      --accent: #D4AF37;
+      --bg: #F1F5F9;
+      --card: #FFFFFF;
+      --text: #0F172A;
+      --muted: #64748B;
+      --hadir: #16A34A;
+      --izin: #D97706;
+      --sakit: #2563EB;
+      --alpa: #DC2626;
+    }
+
+    * { box-sizing: border-box; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 80px; }
+
+    /* Top Bar (muncul saat masuk ke menu dalam) */
+    .topbar {
+      background: var(--primary);
+      color: white;
+      padding: 12px 16px;
+      border-bottom: 3px solid var(--accent);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    .topbar-left { display: flex; align-items: center; gap: 10px; }
+    .topbar-left img { width: 34px; height: 34px; object-fit: contain; }
+    .topbar-title { font-size: 14px; font-weight: 800; letter-spacing: 0.4px; }
+    .topbar-sub { font-size: 11px; color: #FDE68A; }
+    .btn-home {
+      background: rgba(255,255,255,0.14);
+      color: #FDE68A;
+      border: 1px solid rgba(212,175,55,0.6);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* Halaman Cover */
+    .cover-wrapper {
+      min-height: 100vh;
+      background: linear-gradient(180deg, var(--primary) 0%, #07261D 62%, var(--bg) 62%);
+      padding: 28px 18px 40px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    .cover-header {
+      text-align: center;
+      color: white;
+      margin-bottom: 22px;
+    }
+    .cover-title {
+      margin: 0;
+      font-size: 24px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #FFFFFF;
+    }
+    .cover-subtitle {
+      margin: 6px 0 18px;
+      font-size: 12.5px;
+      color: #FDE68A;
+      font-weight: 600;
+    }
+    .cover-logo-box {
+      width: 144px;
+      height: 138px;
+      margin: 0 auto;
+      background: transparent;
+      border: none;
+      box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+    .cover-logo-box img {
+      width: 138px;
+      height: 132px;
+      object-fit: contain;
+    }
+    .logo-placeholder {
+      font-size: 12px;
+      font-weight: 700;
+      color: #FDE68A;
+      text-align: center;
+      padding: 8px;
+    }
+
+    .cover-menu-card {
+      width: 100%;
+      max-width: 480px;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.12);
+      border-top: 4px solid var(--accent);
+    }
+    .cover-menu-label {
+      font-size: 11.5px;
+      font-weight: 800;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+    .cover-btn {
+      width: 100%;
+      background: #F8FAFC;
+      border: 1.5px solid #CBD5E1;
+      border-radius: 14px;
+      padding: 15px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .cover-btn:last-child { margin-bottom: 0; }
+    .cover-btn:hover, .cover-btn:active {
+      border-color: var(--primary);
+      background: #F0FDF4;
+      transform: translateY(-1px);
+    }
+    .cover-btn-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: var(--primary);
+      color: #FDE68A;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .cover-btn-text strong {
+      display: block;
+      font-size: 15.5px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+    .cover-btn-text span {
+      display: block;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.35;
+    }
+
+    .container { padding: 16px; max-width: 600px; margin: auto; }
+    .card {
+      background: var(--card); border-radius: 12px; padding: 16px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08); margin-bottom: 16px;
+    }
+
+    /* Kotak Ringkasan ala Notifikasi Telegram */
+    .tg-summary-box {
+      background: #FFFFFF;
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--hadir);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+      line-height: 1.55;
+      font-size: 14px;
+      color: #0F172A;
+    }
+    .tg-summary-title { font-size: 15px; font-weight: 800; margin-bottom: 10px; color: #0F172A; }
+    .tg-meta-line { margin: 3px 0; font-size: 13.5px; }
+    .tg-count-list { margin: 10px 0 0; padding-left: 18px; font-size: 13.5px; }
+    .tg-count-list li { margin: 3px 0; }
+
+    /* Item Riwayat Cek Absen & Rincian */
+    .rekap-item {
+      border: 1px solid #E2E8F0;
+      border-left: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      background: #F8FAFC;
+      cursor: pointer;
+    }
+    .rekap-kegiatan { font-size: 15px; font-weight: 800; color: var(--text); margin-bottom: 4px; }
+    .rekap-tanggal { font-size: 12.5px; color: var(--muted); font-weight: 600; margin-bottom: 6px; }
+    .rekap-meta { font-size: 12px; color: var(--primary); font-weight: 700; }
+    .rekap-detail {
+      margin-top: 10px;
+      padding-top: 10px;
+      border-top: 1px dashed #CBD5E1;
+      font-size: 13px;
+    }
+    .rekap-summary-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .pill {
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: #E2E8F0;
+      color: #0F172A;
+    }
+    .rekap-group-title {
+      font-weight: 800;
+      color: var(--primary);
+      margin: 8px 0 4px;
+      font-size: 13px;
+    }
+    .rekap-member-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 4px 0;
+      border-bottom: 1px solid #E2E8F0;
+      font-size: 12.5px;
+    }
+    .rekap-member-line:last-child { border-bottom: none; }
+
+    label { display: block; font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 4px; }
+    input[type="text"], input[type="date"] {
+      width: 100%; padding: 10px 12px; border: 1px solid #CBD5E1; border-radius: 8px;
+      font-size: 14px; margin-bottom: 12px;
+    }
+
+    /* Group Grid */
+    .group-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+    .group-btn {
+      background: white; border: 1.5px solid #CBD5E1; border-radius: 10px;
+      padding: 12px; text-align: left; font-weight: 600; font-size: 14px;
+      display: flex; justify-content: space-between; align-items: center; cursor: pointer;
+    }
+    .group-btn.done { border-color: var(--hadir); background: #F0FDF4; color: #166534; }
+    .badge { font-size: 11px; padding: 2px 6px; border-radius: 6px; background: #E2E8F0; color: #334155; }
+    .group-btn.done .badge { background: var(--hadir); color: white; }
+
+    /* Member Attendance Item */
+    .member-row { padding: 12px 0; border-bottom: 1px solid #E2E8F0; }
+    .member-row:last-child { border-bottom: none; }
+    .member-name { font-weight: 600; font-size: 14px; margin-bottom: 8px; }
+    .status-group { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .st-btn {
+      padding: 8px 4px; border: 1px solid #CBD5E1; border-radius: 6px;
+      background: #F8FAFC; font-size: 12px; font-weight: 600; cursor: pointer; text-align: center;
+    }
+    .st-btn.active[data-st="Hadir"] { background: var(--hadir); color: white; border-color: var(--hadir); }
+    .st-btn.active[data-st="Izin"] { background: var(--izin); color: white; border-color: var(--izin); }
+    .st-btn.active[data-st="Sakit"] { background: var(--sakit); color: white; border-color: var(--sakit); }
+    .st-btn.active[data-st="Alpa"] { background: var(--alpa); color: white; border-color: var(--alpa); }
+
+    /* Action Buttons */
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      font-weight: 700; font-size: 14px; cursor: pointer; margin-top: 8px;
+      display: flex; justify-content: center; align-items: center; gap: 8px;
+    }
+    .btn-primary { background: var(--primary); color: white; }
+    .btn-accent { background: var(--accent); color: #0F172A; }
+    .btn-outline { background: white; border: 1.5px solid var(--primary); color: var(--primary); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Output Card Preview */
+    .preview-img { width: 100%; border-radius: 8px; border: 1px solid #CBD5E1; margin-top: 10px; }
+    .hidden { display: none !important; }
+    .loader { text-align: center; padding: 24px; color: var(--muted); font-size: 14px; }
+    .status-note {
+      font-size: 11.5px;
+      color: rgba(255,255,255,0.85);
+      text-align: center;
+      margin-top: 12px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HALAMAN COVER -->
+  <div id="pageCover" class="cover-wrapper">
+    <div class="cover-header">
+      <h1 class="cover-title">DESA ADAT MOJAN</h1>
+      <p class="cover-subtitle">Sistem Informasi Keanggotaan</p>
+      <div class="cover-logo-box">
+        <img id="coverLogo" class="hidden" src="" alt="Logo Desa Adat Mojan">
+        <div id="coverLogoFallback" class="logo-placeholder">LOGO<br>MOJAN</div>
+      </div>
+    </div>
+
+    <div class="cover-menu-card">
+      <div class="cover-menu-label">Pilih Menu Utama</div>
+
+      <button class="cover-btn" onclick="openPage('cek')">
+        <div class="cover-btn-icon">🗓️</div>
+        <div class="cover-btn-text">
+          <strong>Cek Absen</strong>
+          <span>Lihat List daftar kegiatan </span>
+        </div>
+      </button>
+
+      <button class="cover-btn" onclick="openPage('input')">
+        <div class="cover-btn-icon">✍️</div>
+        <div class="cover-btn-text">
+          <strong>Input Absen</strong>
+          <span>Catat kehadiran kelompok </span>
+        </div>
+      </button>
+
+      <button class="cover-btn" onclick="openPage('list')">
+        <div class="cover-btn-icon">👥</div>
+        <div class="cover-btn-text">
+          <strong>List Anggota</strong>
+          <span>Lihat daftar anggota kelompok </span>
+        </div>
+      </button>
+    </div>
+
+    <div id="coverSyncStatus" class="status-note">Menghubungkan ke data Google Sheets...</div>
+  </div>
+
+  <!-- TOPBAR SAAT DI HALAMAN MENU -->
+  <div id="topBar" class="topbar hidden">
+    <div class="topbar-left">
+      <img id="topBarLogo" class="hidden" src="" alt="Logo">
+      <div>
+        <div class="topbar-title">DESA ADAT MOJAN</div>
+        <div id="topBarSub" class="topbar-sub">Menu</div>
+      </div>
+    </div>
+    <button class="btn-home" onclick="goCover()">🏠 Cover</button>
+  </div>
+
+  <!-- HALAMAN 1: CEK ABSEN -->
+  <div id="pageCek" class="container hidden">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0; font-size:16px;">🗓️ Kegiatan & Tanggal Sudah Diabsen</h3>
+        <button style="background:#E2E8F0; border:none; padding:6px 10px; border-radius:8px; font-size:12px; font-weight:700; cursor:pointer;" onclick="loadRiwayatAbsen(true)">🔄 Muat Ulang</button>
+      </div>
+      <div id="riwayatListContainer">
+        <div class="loader">Memuat daftar kegiatan yang sudah diabsen...</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 2: INPUT ABSEN -->
+  <div id="pageInput" class="container hidden">
+    <div id="stepPilihKelompok">
+      <div class="card">
+        <label>TANGGAL KEGIATAN</label>
+        <input type="text" id="inputTanggal" placeholder="Contoh: 5 Desember 2026">
+        <label>NAMA KEGIATAN</label>
+        <input type="text" id="inputKegiatan" placeholder="Contoh: Ngusaba Desa / Paruman">
+      </div>
+
+      <div class="card">
+        <label style="margin-bottom: 10px;">PILIH KELOMPOK BERTUGAS</label>
+        <div id="groupGrid" class="group-grid"></div>
+        <button id="btnSubmitAll" class="btn btn-primary" style="margin-top: 16px;" onclick="submitAllAbsensi()">
+          🚀 SIMPAN KE SHEETS & BUAT LAPORAN
+        </button>
+      </div>
+    </div>
+
+    <div id="stepIsiAnggota" class="hidden">
+      <div class="card">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <h3 id="editingGroupTitle" style="margin:0; font-size:16px;">Kelompok 1</h3>
+          <button style="background:#E2E8F0; border:none; padding:6px 10px; border-radius:6px; font-size:12px; font-weight:600;" onclick="setAllHadir()">✅ Hadir Semua</button>
+        </div>
+        <div id="memberListContainer"></div>
+        <button class="btn btn-primary" onclick="kembaliKePilihKelompok()">⬅️ Selesai Kelompok Ini</button>
+      </div>
+    </div>
+
+    <div id="stepHasilLaporan" class="hidden">
+      <div class="card">
+        <div id="notifTelegramHeader" class="tg-summary-box"></div>
+        <p style="font-size:13px; color:var(--muted); margin: 12px 0 6px;">
+          Kartu laporan gambar siap dibagikan ke WhatsApp / Telegram:
+        </p>
+        <div id="generatedCardsContainer"></div>
+        <button class="btn btn-outline" onclick="resetFormAbsen()">🔄 Buat Sesi Absensi Baru</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- HALAMAN 3: LIST ANGGOTA -->
+  <div id="pageList" class="container hidden">
+    <div class="card">
+      <label style="margin-bottom: 10px;">DAFTAR KELOMPOK & ANGGOTA</label>
+      <div id="showGroupGrid" class="group-grid"></div>
+    </div>
+    <div id="showResultContainer"></div>
+  </div>
+
+  <canvas id="cardCanvas" class="hidden"></canvas>
+
+  <script>
+    const API_URL = 'https://script.google.com/macros/s/AKfycbzQYSO2pVKaBtb1MlGzT5eKUsHWk1WhUfuwdh243Mf5Cbey0stYqUZJdu328FBZt0Yc/exec';
+
+    let masterData = {};
+    let logoDataUrl = '';
+    let activeGroup = null;
+    let currentPage = 'cover';
+    let riwayatCache = [];
+    // Struktur: { "1": [ { nama: "...", status: "Hadir" }, ... ] }
+    let attendanceSession = {};
+
+    window.onload = async () => {
+      const today = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+      document.getElementById('inputTanggal').value = today;
+      await loadMasterData();
+    };
+
+    async function loadMasterData() {
+      const statusEl = document.getElementById('coverSyncStatus');
+      try {
+        const res = await fetch(`${API_URL}?action=getMaster`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          masterData = json.kelompok || {};
+          if (json.logo) {
+            logoDataUrl = json.logo;
+            applyLogoToUI(logoDataUrl);
+          }
+          renderGroupButtons();
+          statusEl.innerText = '● Data master siap digunakan';
+        } else {
+          statusEl.innerText = '⚠️ Gagal memuat master: ' + (json.message || '');
+        }
+      } catch (err) {
+        statusEl.innerText = '⚠️ Belum terhubung ke server. Cek koneksi atau URL API.';
+      }
+    }
+
+    function applyLogoToUI(dataUrl) {
+      const coverImg = document.getElementById('coverLogo');
+      const fallback = document.getElementById('coverLogoFallback');
+      const topImg = document.getElementById('topBarLogo');
+
+      coverImg.src = dataUrl;
+      coverImg.classList.remove('hidden');
+      fallback.classList.add('hidden');
+
+      topImg.src = dataUrl;
+      topImg.classList.remove('hidden');
+    }
+
+    function goCover() {
+      currentPage = 'cover';
+      document.getElementById('pageCover').classList.remove('hidden');
+      document.getElementById('topBar').classList.add('hidden');
+      document.getElementById('pageCek').classList.add('hidden');
+      document.getElementById('pageInput').classList.add('hidden');
+      document.getElementById('pageList').classList.add('hidden');
+    }
+
+    function openPage(page) {
+      currentPage = page;
+      document.getElementById('pageCover').classList.add('hidden');
+      document.getElementById('topBar').classList.remove('hidden');
+
+      document.getElementById('pageCek').classList.add('hidden');
+      document.getElementById('pageInput').classList.add('hidden');
+      document.getElementById('pageList').classList.add('hidden');
+
+      const subEl = document.getElementById('topBarSub');
+      if (page === 'cek') {
+        subEl.innerText = 'Cek Absen • Riwayat Kegiatan';
+        document.getElementById('pageCek').classList.remove('hidden');
+        loadRiwayatAbsen(false);
+      } else if (page === 'input') {
+        subEl.innerText = 'Input Absen • Pencatatan Kehadiran';
+        document.getElementById('pageInput').classList.remove('hidden');
+        if (Object.keys(masterData).length === 0) {
+          loadMasterData();
+        } else {
+          renderGroupButtons();
+        }
+      } else if (page === 'list') {
+        subEl.innerText = 'List Anggota • Kelompok & Nama';
+        document.getElementById('pageList').classList.remove('hidden');
+        if (Object.keys(masterData).length === 0) {
+          loadMasterData();
+        } else {
+          renderGroupButtons();
+        }
+      }
+    }
+
+    async function loadRiwayatAbsen(forceReload) {
+      const container = document.getElementById('riwayatListContainer');
+      if (forceReload) {
+        container.innerHTML = '<div class="loader">Memperbarui daftar kegiatan...</div>';
+      }
+
+      try {
+        const res = await fetch(`${API_URL}?action=getRiwayat`);
+        const json = await res.json();
+        if (json.status === 'success') {
+          riwayatCache = json.riwayat || [];
+          if (riwayatCache.length === 0) {
+            container.innerHTML = '<div class="loader">Belum ada kegiatan yang tercatat di DATA_ABSENSI.</div>';
+            return;
+          }
+
+          container.innerHTML = riwayatCache.map((item, idx) => {
+            const grpLabel = (item.kelompokList && item.kelompokList.length > 0)
+              ? item.kelompokList.map(k => `Kelompok ${k}`).join(', ')
+              : '-';
+            return `
+              <div class="rekap-item" onclick="toggleRiwayatDetail(${idx})">
+                <div class="rekap-kegiatan">📌 ${item.kegiatan}</div>
+                <div class="rekap-tanggal">📅 Tanggal: <strong>${item.tanggal}</strong></div>
+                <div class="rekap-meta">👥 ${grpLabel} • ${item.totalData} data tercatat (klik untuk rincian)</div>
+                <div id="riwayatDetail_${idx}" class="rekap-detail hidden"></div>
+              </div>
+            `;
+          }).join('');
+        } else {
+          container.innerHTML = '<div class="loader">⚠️ Gagal memuat riwayat absensi.</div>';
+        }
+      } catch (err) {
+        container.innerHTML = '<div class="loader">❌ Gagal mengambil riwayat. Pastikan endpoint getRiwayat sudah terpasang di Code.gs.</div>';
+      }
+    }
+
+    function toggleRiwayatDetail(idx) {
+      const detailEl = document.getElementById(`riwayatDetail_${idx}`);
+      if (!detailEl) return;
+
+      if (!detailEl.classList.contains('hidden')) {
+        detailEl.classList.add('hidden');
+        return;
+      }
+
+      const item = riwayatCache[idx];
+      if (!item) return;
+
+      const records = item.records || [];
+      let hadir = 0, izin = 0, sakit = 0, alpa = 0;
+      const byGroup = {};
+
+      records.forEach(r => {
+        const st = String(r.status || 'Hadir');
+        if (/^hadir$/i.test(st)) hadir++;
+        else if (/^izin$/i.test(st)) izin++;
+        else if (/^sakit$/i.test(st)) sakit++;
+        else if (/^alpa$/i.test(st)) alpa++;
+
+        const g = String(r.kelompok || '-');
+        if (!byGroup[g]) byGroup[g] = [];
+        byGroup[g].push({ nama: r.nama, status: st });
+      });
+
+      const groupsSorted = Object.keys(byGroup).sort((a, b) => Number(a) - Number(b));
+      let listHtml = '';
+
+      groupsSorted.forEach(grp => {
+        listHtml += `<div class="rekap-group-title">Kelompok ${grp}</div>`;
+        byGroup[grp].forEach((m, i) => {
+          listHtml += `
+            <div class="rekap-member-line">
+              <span>${i + 1}. ${m.nama}</span>
+              <strong>${m.status}</strong>
+            </div>
+          `;
+        });
+      });
+
+      detailEl.innerHTML = `
+        <div class="rekap-summary-pills">
+          <span class="pill">Hadir: ${hadir}</span>
+          <span class="pill">Izin: ${izin}</span>
+          <span class="pill">Sakit: ${sakit}</span>
+          <span class="pill">Alpa: ${alpa}</span>
+        </div>
+        ${listHtml || '<div style="color:var(--muted);">Tidak ada rincian nama anggota.</div>'}
+        <button class="btn btn-accent" style="margin-top:10px;" onclick="event.stopPropagation(); cetakGambarRiwayat(${idx})">
+          🖼️ Buat Gambar Laporan
+        </button>
+        <div id="riwayatImgBox_${idx}" onclick="event.stopPropagation()"></div>
+      `;
+
+      detailEl.classList.remove('hidden');
+    }
+
+    async function cetakGambarRiwayat(idx) {
+      const item = riwayatCache[idx];
+      const box = document.getElementById(`riwayatImgBox_${idx}`);
+      if (!item || !box) return;
+
+      box.innerHTML = '<div class="loader">Membuat kartu gambar laporan...</div>';
+      const byGroup = {};
+      (item.records || []).forEach(r => {
+        const g = String(r.kelompok || '-');
+        if (!byGroup[g]) byGroup[g] = [];
+        byGroup[g].push({ nama: r.nama, status: r.status });
+      });
+
+      box.innerHTML = '';
+      const groupsSorted = Object.keys(byGroup).sort((a, b) => Number(a) - Number(b));
+      for (const grp of groupsSorted) {
+        const arr = byGroup[grp];
+        const rows = arr.map((r, i) => [String(i + 1), r.nama, String(r.status || '').toUpperCase()]);
+        const hadirCount = arr.filter(r => /^hadir$/i.test(String(r.status))).length;
+        const imgDataUrl = await generateCardImage({
+          subTop: 'DESA ADAT MOJAN',
+          mainTitle: `KELOMPOK ${grp}`,
+          subBottom: 'LAPORAN ABSENSI',
+          headers: ['NO', 'NAMA ANGGOTA', 'KETERANGAN'],
+          rows,
+          footer: `HADIR: ${hadirCount} / ${rows.length} ORANG | ${item.tanggal} • ${item.kegiatan}`
+        });
+        appendImageCardUI(box, imgDataUrl, `Absensi_Kelompok_${grp}_${item.tanggal}.png`);
+      }
+    }
+
+    function renderGroupButtons() {
+      const groups = Object.keys(masterData).sort((a, b) => Number(a) - Number(b));
+      const gridAbsen = document.getElementById('groupGrid');
+      const gridShow = document.getElementById('showGroupGrid');
+      gridAbsen.innerHTML = '';
+      gridShow.innerHTML = '';
+
+      groups.forEach(grp => {
+        const isDone = Boolean(attendanceSession[grp]);
+        const count = masterData[grp].length;
+
+        const btnA = document.createElement('button');
+        btnA.className = 'group-btn' + (isDone ? ' done' : '');
+        btnA.innerHTML = `<span>${isDone ? '✅ ' : ''}Kelompok ${grp}</span><span class="badge">${count} org</span>`;
+        btnA.onclick = () => bukaAbsenKelompok(grp);
+        gridAbsen.appendChild(btnA);
+
+        const btnS = document.createElement('button');
+        btnS.className = 'group-btn';
+        btnS.innerHTML = `<span>Kelompok ${grp}</span><span class="badge">${count} org</span>`;
+        btnS.onclick = () => tampilkanKartuAnggota(grp);
+        gridShow.appendChild(btnS);
+      });
+    }
+
+    function bukaAbsenKelompok(grp) {
+      activeGroup = grp;
+      if (!attendanceSession[grp]) {
+        attendanceSession[grp] = masterData[grp].map(nama => ({ nama, status: 'Hadir' }));
+      }
+      document.getElementById('editingGroupTitle').innerText = `Absensi Kelompok ${grp}`;
+      renderMemberList();
+
+      document.getElementById('stepPilihKelompok').classList.add('hidden');
+      document.getElementById('stepIsiAnggota').classList.remove('hidden');
+    }
+
+    function renderMemberList() {
+      const container = document.getElementById('memberListContainer');
+      container.innerHTML = '';
+      const list = attendanceSession[activeGroup];
+
+      list.forEach((item, idx) => {
+        const row = document.createElement('div');
+        row.className = 'member-row';
+        row.innerHTML = `
+          <div class="member-name">${idx + 1}. ${item.nama}</div>
+          <div class="status-group">
+            ${['Hadir', 'Izin', 'Sakit', 'Alpa'].map(st => `
+              <div class="st-btn ${item.status === st ? 'active' : ''}" data-st="${st}" onclick="setStatus(${idx}, '${st}')">${st}</div>
+            `).join('')}
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    function setStatus(idx, status) {
+      attendanceSession[activeGroup][idx].status = status;
+      renderMemberList();
+    }
+
+    function setAllHadir() {
+      attendanceSession[activeGroup].forEach(item => item.status = 'Hadir');
+      renderMemberList();
+    }
+
+    function kembaliKePilihKelompok() {
+      activeGroup = null;
+      renderGroupButtons();
+      document.getElementById('stepIsiAnggota').classList.add('hidden');
+      document.getElementById('stepPilihKelompok').classList.remove('hidden');
+    }
+
+    async function submitAllAbsensi() {
+      const tanggal = document.getElementById('inputTanggal').value.trim();
+      const kegiatan = document.getElementById('inputKegiatan').value.trim();
+      const selectedGroups = Object.keys(attendanceSession).sort((a, b) => Number(a) - Number(b));
+
+      if (!tanggal || !kegiatan) {
+        alert('Harap isi Tanggal dan Nama Kegiatan terlebih dahulu!');
+        return;
+      }
+      if (selectedGroups.length === 0) {
+        alert('Pilih minimal satu kelompok untuk diabsen!');
+        return;
+      }
+
+      const btn = document.getElementById('btnSubmitAll');
+      btn.disabled = true;
+      btn.innerText = '⏳ Menyimpan ke Google Sheets...';
+
+      const records = [];
+      let totalHadir = 0;
+      let totalIzin = 0;
+      let totalSakit = 0;
+      let totalAlpa = 0;
+
+      selectedGroups.forEach(grp => {
+        attendanceSession[grp].forEach(r => {
+          records.push({ kelompok: grp, nama: r.nama, status: r.status, keterangan: '' });
+          if (r.status === 'Hadir') totalHadir++;
+          else if (r.status === 'Izin') totalIzin++;
+          else if (r.status === 'Sakit') totalSakit++;
+          else if (r.status === 'Alpa') totalAlpa++;
+        });
+      });
+
+      try {
+        const res = await fetch(API_URL, {
+          method: 'POST',
+          body: JSON.stringify({
+            source: 'ANDROID_APK',
+            action: 'submitAbsensi',
+            tanggal,
+            kegiatan,
+            records
+          })
+        });
+        const json = await res.json();
+        if (json.status === 'success') {
+          const labelKelompok = selectedGroups.map(k => `Kelompok ${k}`).join(', ');
+          document.getElementById('notifTelegramHeader').innerHTML = `
+            <div class="tg-summary-title">✅ REKAP ABSENSI BERHASIL DISIMPAN! 🎉</div>
+            <div class="tg-meta-line">📅 Tanggal: <strong>${tanggal}</strong></div>
+            <div class="tg-meta-line">📌 Kegiatan: <strong>${kegiatan}</strong></div>
+            <div class="tg-meta-line">👥 Kelompok: <strong>${labelKelompok}</strong></div>
+            <ul class="tg-count-list">
+              <li>Total Hadir: <strong>${totalHadir}</strong></li>
+              <li>Total Izin: <strong>${totalIzin}</strong></li>
+              <li>Total Sakit: <strong>${totalSakit}</strong></li>
+              <li>Total Alpa: <strong>${totalAlpa}</strong></li>
+            </ul>
+          `;
+
+          const cardsBox = document.getElementById('generatedCardsContainer');
+          cardsBox.innerHTML = '';
+
+          for (const grp of selectedGroups) {
+            const rows = attendanceSession[grp].map((r, i) => [String(i + 1), r.nama, r.status.toUpperCase()]);
+            const hadirCount = attendanceSession[grp].filter(r => r.status === 'Hadir').length;
+            const imgDataUrl = await generateCardImage({
+              subTop: 'DESA ADAT MOJAN',
+              mainTitle: `KELOMPOK ${grp}`,
+              subBottom: 'LAPORAN ABSENSI',
+              headers: ['NO', 'NAMA ANGGOTA', 'KETERANGAN'],
+              rows,
+              footer: `HADIR: ${hadirCount} / ${rows.length} ORANG | ${tanggal} • ${kegiatan}`
+            });
+
+            appendImageCardUI(cardsBox, imgDataUrl, `Absensi_Kelompok_${grp}.png`);
+          }
+
+          document.getElementById('stepPilihKelompok').classList.add('hidden');
+          document.getElementById('stepHasilLaporan').classList.remove('hidden');
+        } else {
+          alert('Gagal menyimpan data.');
+        }
+      } catch (err) {
+        alert('Terjadi kesalahan jaringan: ' + err.message);
+      } finally {
+        btn.disabled = false;
+        btn.innerText = '🚀 SIMPAN KE SHEETS & BUAT LAPORAN';
+      }
+    }
+
+    async function tampilkanKartuAnggota(grp) {
+      const container = document.getElementById('showResultContainer');
+      container.innerHTML = '<div class="loader">Membuat kartu daftar anggota...</div>';
+
+      const members = masterData[grp] || [];
+      const rows = members.map((nama, i) => [String(i + 1), nama]);
+      const imgDataUrl = await generateCardImage({
+        subTop: 'DESA ADAT MOJAN',
+        mainTitle: `KELOMPOK ${grp}`,
+        subBottom: 'DAFTAR NAMA ANGGOTA',
+        headers: ['NO', 'NAMA ANGGOTA'],
+        rows,
+        footer: `TOTAL ANGGOTA KELOMPOK ${grp}: ${members.length} ORANG`
+      });
+
+      container.innerHTML = '<div class="card"></div>';
+      appendImageCardUI(container.firstChild, imgDataUrl, `Anggota_Kelompok_${grp}.png`);
+    }
+
+    function dataUrlToFile_(dataUrl, fileName) {
+      const arr = dataUrl.split(',');
+      const mimeMatch = arr[0].match(/:(.*?);/);
+      const mime = mimeMatch ? mimeMatch[1] : 'image/png';
+      const bstr = atob(arr[1] || '');
+      let n = bstr.length;
+      const u8arr = new Uint8Array(n);
+      while (n--) {
+        u8arr[n] = bstr.charCodeAt(n);
+      }
+      return new File([u8arr], fileName, { type: mime });
+    }
+
+    async function shareCardImage_(dataUrl, fileName) {
+      try {
+        if (window.AndroidBridge && typeof window.AndroidBridge.shareBase64Png === 'function') {
+          window.AndroidBridge.shareBase64Png(dataUrl, fileName);
+          return;
+        }
+
+        const file = dataUrlToFile_(dataUrl, fileName);
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: fileName,
+            text: `Laporan Desa Adat Mojan - ${fileName}`,
+            files: [file]
+          });
+          return;
+        }
+
+        if (navigator.share) {
+          await navigator.share({
+            title: fileName,
+            text: `Laporan Desa Adat Mojan - ${fileName}`
+          });
+          return;
+        }
+
+        const a = document.createElement('a');
+        a.href = dataUrl;
+        a.download = fileName;
+        a.click();
+        alert('Perangkat ini belum mendukung Share langsung. Gambar telah diunduh otomatis.');
+      } catch (err) {
+        if (err && err.name !== 'AbortError') {
+          alert('Gagal membagikan gambar: ' + (err.message || err));
+        }
+      }
+    }
+
+    function appendImageCardUI(parent, dataUrl, fileName) {
+      const img = document.createElement('img');
+      img.src = dataUrl;
+      img.className = 'preview-img';
+      parent.appendChild(img);
+
+      const actionRow = document.createElement('div');
+      actionRow.style.display = 'grid';
+      actionRow.style.gridTemplateColumns = '1fr 1fr';
+      actionRow.style.gap = '8px';
+      actionRow.style.marginTop = '8px';
+
+      const shareBtn = document.createElement('button');
+      shareBtn.type = 'button';
+      shareBtn.className = 'btn btn-primary';
+      shareBtn.style.marginTop = '0';
+      shareBtn.innerText = '📤 Share';
+      shareBtn.onclick = () => shareCardImage_(dataUrl, fileName);
+
+      const dlBtn = document.createElement('a');
+      dlBtn.href = dataUrl;
+      dlBtn.download = fileName;
+      dlBtn.className = 'btn btn-accent';
+      dlBtn.style.marginTop = '0';
+      dlBtn.style.textDecoration = 'none';
+      dlBtn.innerText = '⬇️ Unduh';
+
+      actionRow.appendChild(shareBtn);
+      actionRow.appendChild(dlBtn);
+      parent.appendChild(actionRow);
+    }
+
+    function resetFormAbsen() {
+      attendanceSession = {};
+      renderGroupButtons();
+      document.getElementById('stepHasilLaporan').classList.add('hidden');
+      document.getElementById('stepPilihKelompok').classList.remove('hidden');
+    }
+
+    /* =========================================================================
+       GENERATOR KARTU PNG LOKAL
+       ========================================================================= */
+    function generateCardImage({ subTop, mainTitle, subBottom, headers, rows, footer }) {
+      return new Promise(resolve => {
+        const canvas = document.getElementById('cardCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const W = 900;
+        const rowH = 34;
+        const kopH = 110;
+        const tableHeaderH = 38;
+        const footH = 38;
+        const pad = 16;
+        const H = pad * 2 + kopH + 12 + tableHeaderH + (rows.length * rowH) + 12 + footH;
+
+        canvas.width = W;
+        canvas.height = H;
+
+        ctx.fillStyle = '#0B3B2E';
+        ctx.fillRect(0, 0, W, H);
+
+        ctx.fillStyle = '#F8FAFC';
+        ctx.fillRect(pad, pad, W - pad * 2, H - pad * 2);
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 3;
+        ctx.strokeRect(pad, pad, W - pad * 2, H - pad * 2);
+
+        const kopX = pad + 10, kopY = pad + 10, kopW = W - (pad + 10) * 2;
+        ctx.fillStyle = '#0B3B2E';
+        ctx.fillRect(kopX, kopY, kopW, kopH);
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 2;
+        ctx.strokeRect(kopX, kopY, kopW, kopH);
+
+        ctx.textAlign = 'center';
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 16px Arial';
+        ctx.fillText(subTop, W / 2, kopY + 30);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = 'bold 28px Arial';
+        ctx.fillText(mainTitle, W / 2, kopY + 64);
+
+        ctx.fillStyle = '#A7F3D0';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(subBottom, W / 2, kopY + 92);
+
+        const tX = kopX, tY = kopY + kopH + 12, tW = kopW;
+        const is3Col = headers.length === 3;
+        const colNoW = 70;
+        const colKetW = is3Col ? 170 : 0;
+        const colNamaW = tW - colNoW - colKetW;
+
+        ctx.fillStyle = '#1E293B';
+        ctx.fillRect(tX, tY, tW, tableHeaderH);
+        ctx.fillStyle = '#FDE68A';
+        ctx.font = 'bold 15px Arial';
+        ctx.fillText(headers[0], tX + colNoW / 2, tY + 24);
+        ctx.textAlign = 'left';
+        ctx.fillText(headers[1], tX + colNoW + 14, tY + 24);
+        if (is3Col) {
+          ctx.textAlign = 'center';
+          ctx.fillText(headers[2], tX + colNoW + colNamaW + colKetW / 2, tY + 24);
+        }
+
+        rows.forEach((r, idx) => {
+          const rY = tY + tableHeaderH + idx * rowH;
+          ctx.fillStyle = idx % 2 === 0 ? '#FFFFFF' : '#F1F5F9';
+          ctx.fillRect(tX, rY, tW, rowH);
+
+          ctx.strokeStyle = '#CBD5E1';
+          ctx.lineWidth = 1;
+          ctx.strokeRect(tX, rY, tW, rowH);
+
+          ctx.fillStyle = '#0F172A';
+          ctx.textAlign = 'center';
+          ctx.font = '14px Arial';
+          ctx.fillText(r[0], tX + colNoW / 2, rY + 22);
+
+          ctx.textAlign = 'left';
+          ctx.font = 'bold 14px Arial';
+          ctx.fillText(r[1], tX + colNoW + 14, rY + 22);
+
+          if (is3Col) {
+            ctx.textAlign = 'center';
+            ctx.fillStyle = r[2] === 'HADIR' ? '#16A34A' : (r[2] === 'ALPA' ? '#DC2626' : '#D97706');
+            ctx.fillText(r[2], tX + colNoW + colNamaW + colKetW / 2, rY + 22);
+          }
+        });
+
+        const fY = tY + tableHeaderH + rows.length * rowH + 12;
+        ctx.fillStyle = '#0B3B2E';
+        ctx.fillRect(tX, fY, tW, footH);
+        ctx.strokeStyle = '#D4AF37';
+        ctx.lineWidth = 1.5;
+        ctx.strokeRect(tX, fY, tW, footH);
+
+        ctx.fillStyle = '#FDE68A';
+        ctx.textAlign = 'center';
+        ctx.font = 'bold 14px Arial';
+        ctx.fillText(footer, W / 2, fY + 24);
+
+        if (logoDataUrl) {
+          const img = new Image();
+          img.onload = () => {
+            ctx.drawImage(img, kopX + 18, kopY + 15, 80, 80);
+            resolve(canvas.toDataURL('image/png'));
+          };
+          img.onerror = () => resolve(canvas.toDataURL('image/png'));
+          img.src = logoDataUrl;
+        } else {
+          resolve(canvas.toDataURL('image/png'));
+        }
+      });
+    }
+  </script>
+</body>
+</html>
